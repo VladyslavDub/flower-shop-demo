@@ -18,6 +18,10 @@ python3 -m http.server 8000
 - Delivery fee logic (free from 1 500 Kč), form validation
 - No dependencies, plain HTML, CSS and JavaScript
 
+## Photo credits
+
+Photos from [Unsplash](https://unsplash.com) (free to use under the Unsplash License): jessie daniella, Biel Morro, Catia Climovich, Eugenia Clara, Cristiane Teston, Annie Spratt, Zoltan Tasi, Baibhav Kumar, Thomas AE.
+
 ## Author
 
 Vladyslav Dub

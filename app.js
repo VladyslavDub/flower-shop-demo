@@ -22,7 +22,7 @@ const T = {
     i2t: "Osobní odběr", i2p: "Zdarma v prodejně, Po–So 9:00–19:00.",
     i3t: "Svatby a firmy", i3p: "Svatební kytice, výzdoba a pravidelné aranžmá pro kanceláře.",
     fName: "Květinářství Flora (fiktivní firma pro demo)", fAddr: "Květinová 1, Praha 3 · +420 000 000 000 · info@example.cz",
-    fNote: "Ukázkový web. Objednávky se neodesílají.",
+    fNote: "Ukázkový web. Objednávky se neodesílají. Fotografie: Unsplash.",
     yourCart: "Váš košík", subtotal: "Mezisoučet:", total: "Celkem:", empty: "Košík je prázdný.",
     name: "Jméno", phone: "Telefon", mode: "Způsob převzetí", modeDel: "Doručení po Praze (150 Kč)", modePick: "Osobní odběr (zdarma)",
     address: "Adresa doručení", date: "Datum", note: "Vzkaz na přání", submit: "Odeslat objednávku",
@@ -48,7 +48,7 @@ const T = {
     i2t: "Самовивіз", i2p: "Безкоштовно в магазині, Пн–Сб 9:00–19:00.",
     i3t: "Весілля та компанії", i3p: "Весільні букети, декор і регулярні композиції для офісів.",
     fName: "Квіткарня Flora (вигадана фірма для демо)", fAddr: "Květinová 1, Прага 3 · +420 000 000 000 · info@example.cz",
-    fNote: "Демонстраційний сайт. Замовлення не надсилаються.",
+    fNote: "Демонстраційний сайт. Замовлення не надсилаються. Фото: Unsplash.",
     yourCart: "Ваш кошик", subtotal: "Проміжна сума:", total: "Разом:", empty: "Кошик порожній.",
     name: "Ім'я", phone: "Телефон", mode: "Спосіб отримання", modeDel: "Доставка по Празі (150 Kč)", modePick: "Самовивіз (безкоштовно)",
     address: "Адреса доставки", date: "Дата", note: "Побажання на листівці", submit: "Надіслати замовлення",
@@ -74,7 +74,7 @@ const T = {
     i2t: "Store pickup", i2p: "Free at the shop, Mon–Sat 9:00–19:00.",
     i3t: "Weddings and businesses", i3p: "Bridal bouquets, decoration and regular arrangements for offices.",
     fName: "Flora flower shop (fictional business for demo)", fAddr: "Květinová 1, Prague 3 · +420 000 000 000 · info@example.cz",
-    fNote: "Demo website. Orders are not sent.",
+    fNote: "Demo website. Orders are not sent. Photos: Unsplash.",
     yourCart: "Your cart", subtotal: "Subtotal:", total: "Total:", empty: "Your cart is empty.",
     name: "Name", phone: "Phone", mode: "How to receive", modeDel: "Delivery in Prague (150 CZK)", modePick: "Store pickup (free)",
     address: "Delivery address", date: "Date", note: "Card message", submit: "Place order",
@@ -120,7 +120,7 @@ function renderFilters() {
 function renderGrid() {
   $("grid").innerHTML = PRODUCTS.filter(p => filter === "all" || p.cat === filter).map(p => `
     <article class="card">
-      <div class="thumb" style="background:${p.bg}">${p.emoji}</div>
+      <div class="thumb" style="background:${p.bg}"><img src="photos/${p.id}.jpg" alt="${tr("p")[p.id][0]}" width="640" height="640" loading="lazy"></div>
       <div class="card-body">
         <h3>${tr("p")[p.id][0]}</h3><p>${tr("p")[p.id][1]}</p>
         <span class="price">${fmt(p.price)}</span>
@@ -139,7 +139,7 @@ function renderCart() {
   $("cartCount").textContent = ids.reduce((s, id) => s + cart[id], 0);
   $("cartItems").innerHTML = ids.length ? ids.map(id => {
     const p = prod(id);
-    return `<div class="row"><span class="nm">${tr("p")[p.id][0]}<br><small>${fmt(p.price)}</small></span>
+    return `<div class="row"><img class="mini" src="photos/${p.id}.jpg" alt="" width="48" height="48"><span class="nm">${tr("p")[p.id][0]}<br><small>${fmt(p.price)}</small></span>
       <span class="qty"><button data-dec="${id}">−</button>${cart[id]}<button data-inc="${id}">+</button></span></div>`;
   }).join("") : `<div class="empty">${tr("empty")}</div>`;
   $("subtotal").textContent = fmt(subtotal());
